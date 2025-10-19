@@ -5,6 +5,7 @@ Permet de changer facilement de fournisseur (LLM, STT, TTS, etc.)
 from typing import Dict, Type, Any
 from .interfaces import LLMProvider, STTProvider, TTSProvider, VADProvider, AgentPlugin
 from .providers.openai_provider import OpenAILLMProvider, OpenAISTTProvider, OpenAITTSProvider
+from .providers.anthropic_provider import AnthropicLLMProvider
 from .providers.silero_provider import SileroVADProvider
 from .plugins.example_plugin import ExampleAgentPlugin
 from .plugins.sentiment_analysis_plugin import SentimentAnalysisPlugin
@@ -17,8 +18,8 @@ class LLMProviderFactory:
     
     _providers: Dict[str, Type[LLMProvider]] = {
         "openai": OpenAILLMProvider,
+        "anthropic": AnthropicLLMProvider,
         # Ajouter d'autres fournisseurs ici
-        # "anthropic": AnthropicLLMProvider,
         # "cohere": CohereLLMProvider,
     }
     
